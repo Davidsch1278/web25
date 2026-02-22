@@ -1,0 +1,140 @@
+// ----------------------------------------------------------------
+// Layout
+
+.app {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100vh;
+}
+
+// ----------------------------------------------------------------
+// Header / Navbar
+
+.navbar {
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  box-shadow: var(--shadow-sm);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  &__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    height: 64px;
+  }
+
+  &__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--color-primary);
+  }
+
+  &__logo {
+    width: 36px;
+    height: 36px;
+    background: var(--color-primary);
+    border-radius: 10px;
+    @include flex-center;
+    color: white;
+    font-size: 1.125rem;
+  }
+
+  &__actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+}
+
+// ----------------------------------------------------------------
+// Main content area
+
+.main {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  grid-template-rows: auto 1fr;
+  gap: 1.5rem;
+  align-items: start;
+
+  @include responsive-tablet {
+    grid-template-columns: 1fr;
+    padding: 1.25rem 1rem;
+  }
+}
+
+// ----------------------------------------------------------------
+// Filter Bar
+
+.filters {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  align-items: center;
+
+  &__label {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-right: 0.25rem;
+  }
+}
+
+// ----------------------------------------------------------------
+// List Panel
+
+.panel-list {
+  @include card;
+  padding: 1.25rem;
+  min-height: 400px;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.25rem;
+  }
+
+  &__title {
+    font-size: 1.125rem;
+    font-weight: 700;
+  }
+}
+
+// ----------------------------------------------------------------
+// Detail Panel
+
+.panel-detail {
+  @include card;
+  padding: 1.5rem;
+  position: sticky;
+  top: calc(64px + 2rem);
+  display: none;
+
+  &.panel--open {
+    display: block;
+  }
+
+  @include responsive-tablet {
+    position: fixed;
+    inset: 0;
+    top: 64px;
+    overflow-y: auto;
+    border-radius: 0;
+    z-index: 50;
+  }
+}

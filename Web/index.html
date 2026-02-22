@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EventBuddy – Event- und Teilnehmerverwaltung</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="styles/main.css" />
+    <style>
+        .modal { display: none !important; }
+        .modal.modal--open { display: flex !important; }
+    </style>
+</head>
+<body class="app">
+
+<!-- Navigation -->
+
+<header class="navbar">
+    <div class="navbar__inner">
+        <div class="navbar__brand">
+            EventBuddy
+        </div>
+        <nav class="navbar__actions">
+            <button class="btn btn--secondary" id="btn-manage-tags">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M20.59 13.41l-7.17 7.17a2 2 0 01-2.83 0L2 12V2h10l8.59 8.59a2 2 0 010 2.82z"/>
+                    <line x1="7" y1="7" x2="7.01" y2="7"/>
+                </svg>
+                Tags verwalten
+            </button>
+            <button class="btn btn--primary" id="btn-create-event">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                </svg>
+                Neues Event
+            </button>
+        </nav>
+    </div>
+</header>
+
+<!-- Main Content -->
+<main class="main">
+
+    <!-- Filters -->
+    <div class="filters">
+        <span class="filters__label">Filter:</span>
+
+        <select class="form__select" id="filter-status" style="width:auto;padding:.4rem .75rem;">
+            <option value="">Alle Status</option>
+            <option value="planned">Geplant</option>
+            <option value="completed">Abgeschlossen</option>
+        </select>
+
+        <select class="form__select" id="filter-participant" style="width:auto;padding:.4rem .75rem;">
+            <option value="">Alle Teilnehmer</option>
+        </select>
+
+        <select class="form__select" id="filter-tag" style="width:auto;padding:.4rem .75rem;">
+            <option value="">Alle Tags</option>
+        </select>
+    </div>
+
+    <!-- Event List Panel -->
+    <section class="panel-list">
+        <div class="panel-list__header">
+            <h2 class="panel-list__title">Events</h2>
+        </div>
+        <event-list class="event-list"></event-list>
+    </section>
+
+    <!-- Event Detail Panel -->
+    <aside class="panel-detail" id="panel-detail">
+        <button class="btn btn--icon" id="btn-close-detail" style="float:right;" title="Schließen">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+        </button>
+        <event-detail></event-detail>
+    </aside>
+
+</main>
+
+<!-- Modal: Create/Edit Event -->
+<div class="modal" id="modal-event" role="dialog" aria-modal="true">
+    <div class="modal__box">
+        <div class="modal__header">
+            <h3 class="modal__title" id="modal-event-title">Neues Event</h3>
+            <button class="btn btn--icon" id="btn-cancel-event" aria-label="Schließen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal__body">
+            <form class="form" id="form-event" novalidate>
+
+                <div class="form__group">
+                    <label class="form__label" for="event-title">Titel *</label>
+                    <input class="form__input" type="text" name="title" id="event-title"
+                           placeholder="Event-Titel" required />
+                </div>
+
+                <div class="form__row">
+                    <div class="form__group">
+                        <label class="form__label" for="event-date">Datum *</label>
+                        <input class="form__input" type="date" name="date" id="event-date" required />
+                    </div>
+                    <div class="form__group">
+                        <label class="form__label" for="event-time">Uhrzeit *</label>
+                        <input class="form__input" type="time" name="time" id="event-time" required />
+                    </div>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="event-location">Ort *</label>
+                    <input class="form__input" type="text" name="location" id="event-location"
+                           placeholder="Veranstaltungsort" required />
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="event-description">Beschreibung</label>
+                    <textarea class="form__textarea" name="description" id="event-description"
+                              placeholder="Kurze Beschreibung…"></textarea>
+                </div>
+
+                <div class="form__group">
+                    <label class="form__label" for="event-status">Status</label>
+                    <select class="form__select" name="status" id="event-status">
+                        <option value="planned">Geplant</option>
+                        <option value="completed">Abgeschlossen</option>
+                    </select>
+                </div>
+
+                <div class="form__group">
+                    <span class="form__label">Tags</span>
+                    <div class="form__tags-grid" id="form-tags"></div>
+                </div>
+
+                <div class="form__actions">
+                    <button type="button" class="btn btn--secondary" id="btn-cancel-event-2">Abbrechen</button>
+                    <button type="submit" class="btn btn--primary">Speichern</button>
+                </div>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- Modal: Tags verwalten -->
+<div class="modal" id="modal-tags" role="dialog" aria-modal="true">
+    <div class="modal__box">
+        <div class="modal__header">
+            <h3 class="modal__title">Tags verwalten</h3>
+            <button class="btn btn--icon" id="btn-close-tags" aria-label="Schließen">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+        <div class="modal__body">
+            <ul class="tag-list" id="tag-list"></ul>
+            <form class="tag-add-form" id="form-new-tag">
+                <input class="form__input" type="text" placeholder="Neuer Tag…" required />
+                <button type="submit" class="btn btn--primary">Hinzufügen</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+
+<script>
+    // Second cancel button in form
+    document.getElementById('btn-cancel-event-2').addEventListener('click', () => {
+        document.getElementById('modal-event').classList.remove('modal--open');
+    });
+</script>
+</body>
+</html>

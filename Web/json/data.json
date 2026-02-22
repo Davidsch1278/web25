@@ -1,0 +1,111 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "name": "David Schleicher",
+      "email": "david@eventbuddy.at",
+      "avatar": "DS"
+    },
+    {
+      "id": 2,
+      "name": "Miriam Gans",
+      "email": "GANS@eventbuddy.at",
+      "avatar": "MG"
+    },
+    {
+      "id": 3,
+      "name": "Maximilianovic Olavson",
+      "email": "max@eventbuddy.at",
+      "avatar": "MO"
+    },
+    {
+      "id": 4,
+      "name": "Vanessa Krumm",
+      "email": "vanessa@eventbuddy.at",
+      "avatar": "VK"
+    },
+    {
+      "id": 5,
+      "name": "Anakin Skywalker",
+      "email": "ChosenOne@eventbuddy.at",
+      "avatar": "AS"
+    }
+  ],
+  "tags": [
+    {
+      "id": 1,
+      "name": "Party"
+    },
+    {
+      "id": 2,
+      "name": "Sport"
+    },
+    {
+      "id": 3,
+      "name": "Kultur"
+    },
+    {
+      "id": 4,
+      "name": "Workshop"
+    },
+    {
+      "id": 5,
+      "name": "Outdoor"
+    }
+  ],
+  "events": [
+    {
+      "id": 1,
+      "title": "Sommerfest 2025",
+      "date": "2025-07-15",
+      "time": "18:00",
+      "location": "Linz Goethepark",
+      "description": "Unser jährliches Sommerfest mit Grill und Musik.",
+      "status": "planned",
+      "tags": [
+        1,
+        3
+      ],
+      "participants": [
+        1,
+        2,
+        3
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Volleyball Turnier",
+      "date": "2025-03-10",
+      "time": "10:00",
+      "location": "Sportzentrum Favoriten",
+      "description": "Internes Volleyball-Turnier für alle Mitglieder.",
+      "status": "completed",
+      "tags": [
+        2,
+        5
+      ],
+      "participants": [
+        2,
+        4,
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "title": "JS Workshop",
+      "date": "2025-08-20",
+      "time": "09:00",
+      "location": "FH Campus Wien",
+      "description": "Einführung in moderne JavaScript-Konzepte.",
+      "status": "planned",
+      "tags": [
+        4
+      ],
+      "participants": [
+        1,
+        3,
+        5
+      ]
+    }
+  ]
+}
